@@ -1,0 +1,64 @@
+<Page x:Class="UP02_Butakov_BikeShop.Pages.ProductsListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Список товаров"
+      Loaded="Page_Loaded">
+    <DockPanel Background="{StaticResource BackgroundBrush}">
+        <Border x:Name="ToolsPanel"
+                DockPanel.Dock="Top"
+                Background="{StaticResource SecondaryBrush}"
+                Padding="10,8">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Поиск:"
+                           Foreground="White"
+                           VerticalAlignment="Center"
+                           Margin="0,0,6,0"/>
+                <TextBox x:Name="SearchBox"
+                         Width="220"
+                         Height="28"
+                         VerticalContentAlignment="Center"
+                         ToolTip="Поиск по всем текстовым данным товара"
+                         TextChanged="SearchBox_TextChanged"/>
+                <TextBlock Text="Сортировка:"
+                           Foreground="White"
+                           VerticalAlignment="Center"
+                           Margin="14,0,6,0"/>
+                <ComboBox x:Name="SortBox"
+                          Width="240"
+                          Height="28"
+                          VerticalContentAlignment="Center"
+                          ToolTip="Сортировка по цене, количеству на складе или скидке"
+                          SelectionChanged="SortBox_SelectionChanged"/>
+                <TextBlock Text="Фильтр:"
+                           Foreground="White"
+                           VerticalAlignment="Center"
+                           Margin="14,0,6,0"/>
+                <ComboBox x:Name="FilterBox"
+                          Width="150"
+                          Height="28"
+                          VerticalContentAlignment="Center"
+                          ToolTip="Фильтр по диапазону действующей скидки"
+                          SelectionChanged="FilterBox_SelectionChanged"/>
+                <Button x:Name="ButtonOrders"
+                        Content="Заказы"
+                        Height="28"
+                        MinWidth="90"
+                        Margin="14,0,0,0"
+                        ToolTip="Перейти к списку заказов"
+                        Click="ButtonOrders_Click"/>
+                <Button x:Name="ButtonAddProduct"
+                        Content="Добавить товар"
+                        Height="28"
+                        MinWidth="120"
+                        Margin="10,0,0,0"
+                        Style="{StaticResource AccentButton}"
+                        ToolTip="Добавить новый товар"
+                        Click="ButtonAddProduct_Click"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="ProductsPanel" Margin="10"/>
+        </ScrollViewer>
+    </DockPanel>
+</Page>

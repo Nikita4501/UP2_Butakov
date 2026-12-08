@@ -1,0 +1,65 @@
+<Window x:Class="UP02_Butakov_BikeShop.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказ"
+        Width="560"
+        SizeToContent="Height"
+        Icon="Images/icon.ico"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BackgroundBrush}"
+        FontFamily="Arial"
+        Loaded="Window_Loaded">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel x:Name="IdRow" Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Номер заказа:" Width="170" VerticalAlignment="Center"/>
+            <TextBox x:Name="IdBox" Width="120" IsEnabled="False" ToolTip="Номер заказа (только для чтения)"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+            <TextBlock Text="Артикул заказа (артикул, количество, ...)"/>
+            <TextBox x:Name="ArticlesBox" Height="28" Margin="0,4,0,0"
+                     ToolTip="Например: А112Т4, 2, G843H5, 2"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock Text="Статус заказа"/>
+            <ComboBox x:Name="StatusBox" Height="28" Margin="0,4,0,0" DisplayMemberPath="Name"
+                      ToolTip="Выберите статус заказа из списка"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,0,0,10">
+            <TextBlock Text="Адрес пункта выдачи"/>
+            <ComboBox x:Name="PointBox" Height="28" Margin="0,4,0,0" DisplayMemberPath="Address"
+                      ToolTip="Выберите адрес пункта выдачи из списка"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Margin="0,0,0,10">
+            <TextBlock Text="Дата заказа"/>
+            <DatePicker x:Name="OrderDatePicker" Height="28" Margin="0,4,0,0"
+                        ToolTip="Дата оформления заказа"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Margin="0,0,0,10">
+            <TextBlock Text="Дата выдачи (доставки)"/>
+            <DatePicker x:Name="DeliveryDatePicker" Height="28" Margin="0,4,0,0"
+                        ToolTip="Дата выдачи заказа клиенту"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="ButtonSave" Content="Сохранить" Width="110" Height="32" Margin="0,0,10,0"
+                    Style="{StaticResource AccentButton}" Click="ButtonSave_Click"/>
+            <Button x:Name="ButtonCancel" Content="Отмена" Width="110" Height="32" Click="ButtonCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
